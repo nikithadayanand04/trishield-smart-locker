@@ -1,0 +1,9 @@
+Flask
+flask-socketio
+python-socketio
+pyserial
+opencv-python
+face-recognition
+numpy
+firebase-admin
+requests

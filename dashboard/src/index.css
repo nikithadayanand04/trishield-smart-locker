@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #080a0f;
+  --color-slate: #131824;
+  --color-slate-light: #1c2333;
+  --color-scarlet: #ff2400;
+  --color-green: #00ff40;
+  --color-amber: #ffbf00;
+  --color-blue: #00bfff;
+  --color-text-main: #e5e7eb;
+  --color-text-muted: #9ca3af;
+
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: var(--font-heading);
+    background-color: var(--color-ink);
+    color: var(--color-text-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@layer utilities {
+  .font-mono-data {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Tactical grid texture overlay */
+.bg-grid-texture {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Scanning line animation for Face ID card */
+@keyframes scan-line {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.scan-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-green), transparent);
+  animation: scan-line 2.5s linear infinite;
+}
+
+/* Pulse glow for critical alerts */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(255, 36, 0, 0.35), inset 0 0 20px rgba(255, 36, 0, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(255, 36, 0, 0.65), inset 0 0 30px rgba(255, 36, 0, 0.14);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 1.8s ease-in-out infinite;
+}
+
+/* Hazard stripe border for trespass warnings */
+.hazard-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 191, 0, 0.15),
+    rgba(255, 191, 0, 0.15) 10px,
+    rgba(255, 191, 0, 0.05) 10px,
+    rgba(255, 191, 0, 0.05) 20px
+  );
+}

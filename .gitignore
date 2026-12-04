@@ -1,0 +1,20 @@
+# Secrets — never commit
+.env
+*firebase-adminsdk*.json
+firebase-service-account.json
+
+# Biometric data (face photos / encodings / trained model)
+face_data/
+face_profile.npy
+
+# Environments & build artefacts
+.venv/
+venv/
+__pycache__/
+*.pyc
+dashboard/node_modules/
+
+# Tool / OS clutter
+.kombai/
+.DS_Store
+*.zip

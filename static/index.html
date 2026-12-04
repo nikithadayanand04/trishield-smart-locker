@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TriShield Smart Locker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header>
+<div class="brand">
+<span class="logo">⬡</span>
+<h1>TriShield</h1>
+<span class="sub">Smart Locker System</span>
+</div>
+<div class="tabs">
+<button class="tab active" onclick="showTab('access')">Access</button>
+<button class="tab" onclick="showTab('register')">Register</button>
+<button class="tab" onclick="showTab('log')">Audit Log</button>
+</div>
+</header>
+<!-- ACCESS TAB -->
+<div id="tab-access" class="tab-content active">
+<div class="locker-wrap">
+<div class="locker-body">
+<div class="locker-label">GODREJ TRISHIELD</div>
+<div class="doors">
+<div class="door" id="door1">
+<div class="door-inner">
+<span class="door-num">I</span>
+<div class="lock-icon" id="lock1">🔒</div>
+<div class="door-label">PIN</div>
+</div>
+</div>
+<div class="door" id="door2">
+<div class="door-inner">
+<span class="door-num">II</span>
+<div class="lock-icon" id="lock2">🔒</div>
+<div class="door-label">FACE</div>
+</div>
+</div>
+<div class="door" id="door3">
+<div class="door-inner">
+<span class="door-num">III</span>
+<div class="lock-icon" id="lock3">🔒</div>
+<div class="door-label">FINGER</div>
+</div>
+</div>
+<div class="door" id="door4">
+<div class="door-inner">
+<span class="door-num">IV</span>
+<div class="lock-icon" id="lock4">🔒</div>
+<div class="door-label">SECURE</div>
+</div>
+</div>
+</div>
+</div>
+<div class="steps-panel">
+<div class="step-item" id="step-userid">
+<div class="step-dot"></div>
+<div class="step-info">
+<div class="step-title">User ID</div>
+<div class="step-status">Enter on keypad</div>
+</div>
+</div>
+<div class="step-item" id="step-pin">
+<div class="step-dot"></div>
+<div class="step-info">
+<div class="step-title">Security PIN</div>
+<div class="step-status">Waiting...</div>
+</div>
+</div>
+<div class="step-item" id="step-face">
+<div class="step-dot"></div>
+<div class="step-info">
+<div class="step-title">Face Recognition</div>
+<div class="step-status">Waiting...</div>
+</div>
+</div>
+<div class="step-item" id="step-fingerprint">
+<div class="step-dot"></div>
+<div class="step-info">
+<div class="step-title">Fingerprint</div>
+<div class="step-status">Waiting...</div>
+</div>
+</div>
+</div>
+</div>
+<div class="action-row">
+<button class="btn-primary" onclick="startAccess()">Start Access</button>
+<button class="btn-secondary" onclick="resetLocker()">Reset</button>
+</div>
+<div class="alert-banner" id="alert-banner" hidden></div>
+<div class="status-bar" id="status-bar">Ready — press Start Access</div>
+</div>
+<!-- REGISTER TAB -->
+<div id="tab-register" class="tab-content">
+<div class="form-card">
+<h2>Register New User</h2>
+<div class="form-group">
+<label>User ID (e.g. U01)</label>
+<input type="text" id="reg-userid" placeholder="U01">
+</div>
+<div class="form-group">
+<label>PIN (4-6 digits)</label>
+<input type="password" id="reg-pin" placeholder="••••••">
+</div>
+<div class="form-group">
+<label>Mobile Number</label>
+<input type="text" id="reg-mobile" placeholder="9xxxxxxxxx">
+</div>
+<div class="form-group">
+<label>Emergency Contact</label>
+<input type="text" id="reg-emergency" placeholder="9xxxxxxxxx">
+</div>
+<div class="form-group">
+<label>Normal Finger Slot (1-127)</label>
+<input type="number" id="reg-normal-slot" value="1" min="1" max="127">
+</div>
+<div class="form-group">
+<label>Duress Finger Slot (1-127)</label>
+<input type="number" id="reg-duress-slot" value="2" min="1" max="127">
+</div>
+<div class="form-group">
+<label>Face — position yourself in front of webcam</label>
+</div>
+<button class="btn-primary" onclick="registerUser()">Register User</button>
+<div class="reg-status" id="reg-status"></div>
+</div>
+</div>
+<!-- LOG TAB -->
+<div id="tab-log" class="tab-content">
+<div class="log-wrap">
+<h2>Audit Log</h2>
+<button class="btn-secondary" onclick="loadLog()">Refresh</button>
+<table class="log-table" id="log-table">
+<thead>
+<tr>
+<th>Time</th><th>User</th><th>PIN</th>
+<th>Face</th><th>FP</th><th>Duress</th><th>Status</th>
+</tr>
+</thead>
+<tbody id="log-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<script src="/socket.io.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
